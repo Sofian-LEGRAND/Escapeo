@@ -1,0 +1,248 @@
+﻿body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+}
+
+/* 1. En-tête et navigation */
+header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    box-sizing: border-box;
+    min-height: clamp(64px, 9svh, 100px);
+    padding: 8px 5% 8px 7%;
+    color: #0b2545;
+}
+
+header .logo {
+    width: clamp(140px, 19vw, 260px);
+    height: auto;
+}
+
+header ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: clamp(1rem, 2.5vw, 2.5rem);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+header a:hover,
+header a:focus-visible {
+    text-decoration: underline;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 2vw;
+}
+
+.heart-icon {
+    width: 24px;
+}
+
+.header-actions button {
+    background: #0b2545;
+    color: white;
+    font: inherit;
+    border: 0;
+    border-radius: 14px;
+    padding: 0.8em 1.4em;
+}
+
+/* 2. Bannière et formulaire de recherche */
+.hero {
+    /* Le fond couvre aussi le padding. Seul le contenu est décalé. */
+    box-sizing: border-box;
+    min-height: 46vw; /* 346 px de haut pour 756 px de large sur la maquette */
+    padding: 6% 7% 9%;
+
+    background-color: #9acfee;
+    background-image: url("assets/images/hero-hd.png");
+    background-size: cover; /* Remplit la section sans déformer la photo. */
+    background-position: center; /* Centre le recadrage quand la forme change. */
+    background-repeat: no-repeat;
+
+    color: #06152d;
+}
+
+.hero > span {
+    display: block;
+    margin-left: 2.5%;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    font-size: clamp(0.75rem, 1.3vw, 1.1rem);
+    font-weight: bold;
+}
+
+.hero h1 {
+    margin: 0.45em 0 0.45em 2.5%;
+    max-width: 25ch;
+    font-size: clamp(2rem, 3.5vw, 4rem);
+    line-height: 1.12;
+}
+
+.hero p {
+    margin: 0 0 5% 2.5%;
+    color: white;
+    text-shadow: 0 1px 4px #062349;
+    font-size: clamp(1rem, 1.55vw, 1.5rem);
+}
+
+.hero form {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+    align-items: center;
+    background: white;
+    padding: 1.2vw;
+    border-radius: 5rem;
+    font-size: clamp(0.8rem, 1.25vw, 1.1rem);
+}
+
+.hero form > div, .hero button {
+    display: flex;
+    align-items: center;
+    gap: 0.7em;
+    padding: 0 1.4vw;
+}
+
+.hero form div {
+    min-width: 0;
+}
+
+.hero form > div + div {
+    border-left: 1px solid #dae2eb;
+}
+
+.hero form img {
+    width: 1.5em;
+}
+
+.hero button img {
+    filter: brightness(0) invert(1);
+}
+
+.hero label {
+    font-weight: bold;
+}
+
+.hero input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    border: 0;
+    font: inherit;
+}
+
+.hero button {
+    justify-content: center;
+    padding: 1em 1.6em;
+    border: 0;
+    border-radius: 3rem;
+    background: #0b2545;
+    color: white;
+    font: inherit;
+    cursor: pointer;
+}
+
+/* 3. Avantages */
+/* Le premier flex répartit les quatre groupes sur la ligne. */
+.avantages {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 2.5% 8%;
+    background-color: #f8fafc;
+    color: #06152d;
+    font-size: clamp(0.9rem, 1.35vw, 1.15rem);
+}
+
+/* Le second flex centre chaque icône à côté de son texte. */
+.avantages > div {
+    display: flex;
+    align-items: center;
+    gap: 1.2em;
+}
+
+.avantages img {
+    width: 2.2em;
+    flex-shrink: 0;
+    /* Teinte turquoise appliquée aux icônes SVG. */
+    filter: brightness(0) saturate(100%) invert(58%) sepia(75%) saturate(1220%) hue-rotate(125deg) brightness(90%);
+}
+
+.avantages p {
+    margin: 0;
+    max-width: 15ch;
+    line-height: 1.35;
+}
+
+/* Media queries, du plus grand écran au plus petit */
+@media (max-width: 1050px) {
+    /* Le formulaire grandit et le fond suit la hauteur de la section. */
+    .hero form {
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+        padding: 1rem;
+        border-radius: 1.5rem;
+    }
+
+    .hero form > div + div {
+        border: 0;
+    }
+
+    .hero button {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 960px) {
+    header nav {
+        order: 1;
+        width: 100%;
+    }
+
+    .avantages {
+        flex-wrap: wrap;
+        padding-block: 1.5rem;
+    }
+
+    .avantages > div {
+        /* Chaque colonne réserve la moitié du gap de 1.5rem. */
+        flex-basis: calc(50% - 0.75rem);
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        background-position: 25% center;
+    }
+
+    .hero form {
+        grid-template-columns: 1fr;
+    }
+
+    .avantages > div {
+        flex-basis: 100%;
+    }
+
+    .avantages p {
+        max-width: none;
+    }
+}
+
+@media (max-width: 400px) {
+    header {
+        justify-content: center;
+    }
+}
